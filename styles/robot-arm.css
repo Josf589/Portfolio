@@ -1,0 +1,470 @@
+/* =============================================================================
+   HERO & INTERACTIVE INDUSTRIAL ROBOTIC ARM STYLES
+   ============================================================================= */
+
+.hero-section {
+  padding-top: 1.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.hero-bento-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1.75fr;
+  grid-template-rows: auto auto;
+  gap: 1.25rem;
+}
+
+/* Hero Primary Info Card */
+.hero-card-main {
+  grid-column: 1 / 2;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card-main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-lime), transparent 80%);
+}
+
+.hero-system-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.hero-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--accent-lime-dim);
+  border: 1px solid rgba(183, 243, 107, 0.3);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-lime);
+}
+
+.hero-geo-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.hero-name-block {
+  margin-bottom: 1.5rem;
+}
+
+.hero-name {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.hero-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--accent-lime);
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.hero-tagline {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 1.5rem;
+  border-left: 2px solid var(--accent-lime);
+  padding-left: 1rem;
+}
+
+.hero-status-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 1.15rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 2rem;
+}
+
+.status-callout-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-lime-dim);
+  border: 1px solid rgba(183, 243, 107, 0.4);
+  display: grid;
+  place-items: center;
+  color: var(--accent-lime);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.status-callout-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.status-callout-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-callout-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.status-callout-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+/* Robotic Arm 3D Viewport Card */
+.hero-card-viewport {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+}
+
+.arm-viewport-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: rgba(16, 22, 18, 0.8);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+.arm-viewport-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+}
+
+.arm-viewport-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.arm-mode-btn {
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.arm-mode-btn:hover {
+  border-color: var(--accent-lime);
+  color: var(--text-primary);
+}
+
+.arm-mode-btn.active {
+  background: var(--accent-lime-dim);
+  border-color: var(--accent-lime);
+  color: var(--accent-lime);
+}
+
+.robot-arm-canvas-container {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  background: radial-gradient(circle at 50% 60%, rgba(20, 29, 23, 0.9) 0%, rgba(8, 11, 9, 0.98) 100%);
+  cursor: grab;
+}
+
+.robot-arm-canvas-container:active {
+  cursor: grabbing;
+}
+
+#armCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Arm Overlay Telemetry HUD */
+.arm-hud-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hud-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(8, 11, 9, 0.75);
+  border: 1px solid var(--border-color);
+  border-left: 2px solid var(--accent-lime);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.hud-label {
+  color: var(--text-muted);
+}
+
+.hud-value {
+  color: var(--accent-lime);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Arm Controls Drawer / Bottom Bar */
+.arm-viewport-footer {
+  padding: 0.85rem 1.25rem;
+  background: rgba(16, 22, 18, 0.9);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  z-index: 10;
+}
+
+.arm-joint-sliders {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+  padding-bottom: 0.5rem;
+}
+
+.arm-joint-sliders.show {
+  display: flex;
+}
+
+.joint-control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.joint-control-group input[type="range"] {
+  width: 80px;
+  accent-color: var(--accent-lime);
+  height: 4px;
+}
+
+.arm-hint-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.arm-telemetry-nodes {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+/* Photo & Quick Specs Cards */
+.hero-card-sub {
+  grid-column: 1 / 2;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1.25rem;
+}
+
+.hero-photo-placeholder {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  min-height: 160px;
+  overflow: hidden;
+}
+
+.photo-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(183, 243, 107, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 243, 107, 0.08) 1px, transparent 1px);
+  background-size: 15px 15px;
+  pointer-events: none;
+}
+
+.photo-crosshair {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--accent-lime);
+  opacity: 0.6;
+}
+
+.photo-crosshair.tl { top: 6px; left: 6px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.photo-crosshair.tr { top: 6px; right: 6px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.photo-crosshair.bl { bottom: 6px; left: 6px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.photo-crosshair.br { bottom: 6px; right: 6px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+.photo-silhouette {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1.5px dashed var(--border-color);
+  display: grid;
+  place-items: center;
+  color: var(--accent-lime);
+  margin-bottom: 0.5rem;
+  z-index: 2;
+}
+
+.photo-badge-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-quick-specs {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 0.5rem;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(41, 53, 44, 0.4);
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.spec-key {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.spec-val {
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.spec-val.lime {
+  color: var(--accent-lime);
+}
+
+/* Responsive Hero adjustments */
+@media (max-width: 1200px) {
+  .hero-bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .hero-card-viewport {
+    grid-column: 1 / 2;
+    grid-row: auto;
+    min-height: 440px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-name {
+    font-size: 2.25rem;
+  }
+
+  .hero-card-sub {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card-main {
+    padding: 1.5rem;
+  }
+}
+

@@ -4,32 +4,1205 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Joseph Varghese | Robotics & Automation Engineer</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background-color: #0f172a;
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      text-align: center;
-      padding: 1rem;
-    }
-    h1 {
-      font-size: 2rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-    }
-  </style>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Engineering portfolio of Joseph Varghese — Robotics & Automation Engineer specializing in PLCs, embedded systems, motion control, and sustainable engineering. Professional training at SMEC Automation.">
+  <meta name="keywords" content="Joseph Varghese, Robotics Engineer, Automation Engineer, PLC Programming, Embedded Systems, ESP32, SMEC Automation, Saintgits College of Engineering, Motion Control">
+  <meta name="author" content="Joseph Varghese">
+  
+  <!-- OpenGraph Meta Tags -->
+  <meta property="og:title" content="Joseph Varghese | Robotics & Automation Engineer">
+  <meta property="og:description" content="Building intelligent, automated and sustainable systems for real-world impact. Explore interactive industrial robotics, embedded projects, and engineering terminal.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://josf589.github.io/Portfolio/">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/robot-arm.css">
+  <link rel="stylesheet" href="./styles/bento.css">
+  <link rel="stylesheet" href="./styles/terminal.css">
+  <link rel="stylesheet" href="./styles/modal.css">
+  <link rel="stylesheet" href="./styles/jv-bot.css">
 </head>
 <body>
-  <h1>Joseph Varghese | Robotics & Automation Engineer</h1>
+
+  <!-- MOBILE NAVIGATION HEADER -->
+  <header class="mobile-header">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <div class="brand-logo-mark" style="width: 32px; height: 32px; font-size: 0.9rem;">JV</div>
+      <div style="display: flex; flex-direction: column;">
+        <span style="font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: var(--text-primary);">Joseph Varghese</span>
+        <span style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent-lime);">ROBOTICS &bull; OS v2.6</span>
+      </div>
+    </div>
+    <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">&#9776;</button>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+    <ul class="nav-menu" style="margin: 0; gap: 0.75rem;">
+      <li class="nav-item"><a href="#hero" class="nav-link active"><span>// 01</span> Overview</a></li>
+      <li class="nav-item"><a href="#about" class="nav-link"><span>// 02</span> About</a></li>
+      <li class="nav-item"><a href="#projects" class="nav-link"><span>// 03</span> Projects</a></li>
+      <li class="nav-item"><a href="#journey" class="nav-link"><span>// 04</span> Journey</a></li>
+      <li class="nav-item"><a href="#skills" class="nav-link"><span>// 05</span> Skills</a></li>
+      <li class="nav-item"><a href="#terminal" class="nav-link"><span>// 06</span> Engineering Terminal</a></li>
+      <li class="nav-item"><a href="#contact" class="nav-link"><span>// 07</span> Contact</a></li>
+    </ul>
+    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+      <div class="smec-training-badge" style="margin-bottom: 1rem;">
+        <span class="smec-icon"></span>
+        <span>SMEC Automation Training</span>
+      </div>
+      <a href="https://github.com/Josf589" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+        GitHub: @Josf589
+      </a>
+    </div>
+  </nav>
+
+  <!-- APPLICATION CONTAINER -->
+  <div class="app-container">
+
+    <!-- FIXED DESKTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="#hero" class="brand-badge" title="Joseph Varghese — Robotics & Automation OS">
+          <div class="brand-logo-mark">JV</div>
+          <div class="brand-meta">
+            <span class="brand-name">Joseph Varghese</span>
+            <span class="brand-tag">Robotics &amp; Automation</span>
+          </div>
+        </a>
+
+        <!-- System Status Bar -->
+        <div class="system-status-indicator">
+          <div class="status-live-node">
+            <span class="pulse-dot"></span>
+            <span>SYSTEM.ONLINE</span>
+          </div>
+          <span class="system-clock" id="sidebarClock">--:--:-- IST</span>
+        </div>
+      </div>
+
+      <!-- Sidebar Navigation Menu -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#hero" class="nav-link active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Overview</span>
+              <span class="nav-index">01</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+              <span>About</span>
+              <span class="nav-index">02</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span>Projects</span>
+              <span class="nav-index">03</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#journey" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Journey</span>
+              <span class="nav-index">04</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#skills" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              <span>Skills</span>
+              <span class="nav-index">05</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#terminal" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <span>Terminal</span>
+              <span class="nav-index">06</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span>Contact</span>
+              <span class="nav-index">07</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer Details -->
+      <div class="sidebar-footer">
+        <div class="smec-training-badge" title="Current Status: Professional Industrial Automation Engineer Training">
+          <span class="smec-icon"></span>
+          <span>SMEC Automation Training</span>
+        </div>
+        <div class="sidebar-social-links">
+          <a href="https://github.com/Josf589" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="GitHub: Josf589" aria-label="GitHub Profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <button class="social-icon-btn" data-trigger-resume title="Download Resume Dossier" aria-label="Download Resume Dossier">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+          </button>
+          <a href="#terminal" class="social-icon-btn" title="Launch Engineering CLI" aria-label="Terminal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN INTERFACE CONTENT -->
+    <main class="main-content">
+
+      <!-- ===================================================================
+           SECTION 01: HERO — ENGINEERING COMMAND CENTRE
+           =================================================================== -->
+      <section id="hero" class="hero-section">
+        <div class="hero-bento-grid">
+
+          <!-- Bento Card 1: Core Identity & Tagline -->
+          <div class="hero-card-main">
+            <div>
+              <div class="hero-system-header">
+                <span class="hero-status-badge">
+                  <span class="pulse-dot"></span>
+                  OPERATIONAL COMMAND // NODE_01
+                </span>
+                <span class="hero-geo-stamp">LAT 9.59° N &bull; LON 76.53° E</span>
+              </div>
+
+              <div class="hero-name-block">
+                <h1 class="hero-name">Joseph Varghese</h1>
+                <div class="hero-title">Robotics &amp; Automation Engineer</div>
+              </div>
+
+              <p class="hero-tagline">
+                "Building intelligent, automated and sustainable systems for real-world impact."
+              </p>
+
+              <!-- Professional Status Callout -->
+              <div class="hero-status-callout">
+                <div class="status-callout-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                </div>
+                <div class="status-callout-content">
+                  <span class="status-callout-label">CURRENT PROFESSIONAL STATUS</span>
+                  <div class="status-callout-title">Professional Industrial Automation Engineer Training</div>
+                  <div class="status-callout-desc">SMEC Automation &bull; Industrial Control Systems, PLCs, Ladder Logic &amp; SCADA</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="hero-cta-group">
+              <a href="#projects" class="btn btn-primary">
+                <span>View Projects</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <button class="btn btn-secondary" data-trigger-resume>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Resume</span>
+              </button>
+              <a href="https://github.com/Josf589" target="_blank" rel="noopener noreferrer" class="btn btn-outline-lime">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                <span>GitHub: Josf589</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bento Card 2: Interactive 3D Industrial Robotic Arm Viewport -->
+          <div class="hero-card-viewport">
+            <div class="arm-viewport-header">
+              <div class="arm-viewport-title">
+                <span class="pulse-dot"></span>
+                <span>KINEMATICS SIMULATOR // 3-AXIS ARTICULATED ARM</span>
+              </div>
+              <div class="arm-viewport-controls">
+                <button class="arm-mode-btn active" id="armModeMouse">MOUSE AIM</button>
+                <button class="arm-mode-btn" id="armModeAuto">AUTO CYCLE</button>
+                <button class="arm-mode-btn" id="armModeManual">MANUAL JOINTS</button>
+              </div>
+            </div>
+
+            <!-- Canvas WebGL Container -->
+            <div class="robot-arm-canvas-container" id="armCanvasContainer">
+              <canvas id="armCanvas"></canvas>
+
+              <!-- Live Telemetry HUD Overlay -->
+              <div class="arm-hud-overlay">
+                <div class="hud-item">
+                  <span class="hud-label">BASE (&theta;1):</span>
+                  <span class="hud-value" id="telemetryJ1">22.9&deg;</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">SHOULDER (&theta;2):</span>
+                  <span class="hud-value" id="telemetryJ2">28.6&deg;</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">ELBOW (&theta;3):</span>
+                  <span class="hud-value" id="telemetryJ3">-34.4&deg;</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">END EFFECTOR:</span>
+                  <span class="hud-value" id="telemetryXYZ">[2.14, 2.85, 1.40]</span>
+                </div>
+                <div class="hud-item">
+                  <span class="hud-label">GRIPPER:</span>
+                  <span class="hud-value" id="telemetryGripper">OPEN</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Arm Viewport Footer / Joint Sliders Drawer -->
+            <div class="arm-viewport-footer">
+              <div class="arm-joint-sliders" id="armSliders">
+                <div class="joint-control-group">
+                  <span>BASE:</span>
+                  <input type="range" id="sliderBase" min="-90" max="90" value="20">
+                </div>
+                <div class="joint-control-group">
+                  <span>SHOULDER:</span>
+                  <input type="range" id="sliderShoulder" min="-30" max="90" value="30">
+                </div>
+                <div class="joint-control-group">
+                  <span>ELBOW:</span>
+                  <input type="range" id="sliderElbow" min="-110" max="30" value="-40">
+                </div>
+                <div class="joint-control-group">
+                  <span>GRIPPER:</span>
+                  <input type="range" id="sliderGripper" min="0" max="100" value="40">
+                </div>
+              </div>
+              <div class="arm-hint-text">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span>Move cursor over canvas to aim arm. Click &amp; drag to orbit perspective.</span>
+              </div>
+              <div class="arm-telemetry-nodes">
+                <span>FREQ: 60Hz</span>
+                <span>LATENCY: 12ms</span>
+                <span style="color: var(--accent-lime);">IK: ACTIVE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Card 3: Photo & Quick Engineering Telemetry -->
+          <div class="hero-card-sub">
+            <!-- Professional Blueprint Photo Placeholder -->
+            <div class="hero-photo-placeholder" title="Joseph Varghese — Robotics & Automation Engineer">
+              <div class="photo-grid-lines"></div>
+              <span class="photo-crosshair tl"></span>
+              <span class="photo-crosshair tr"></span>
+              <span class="photo-crosshair bl"></span>
+              <span class="photo-crosshair br"></span>
+              <div class="photo-silhouette">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div class="photo-badge-label">PHOTO ID: JV_892<br><span style="color: var(--accent-lime);">CALIBRATED</span></div>
+            </div>
+
+            <!-- Quick Specs Bento -->
+            <div class="hero-quick-specs">
+              <div class="spec-row">
+                <span class="spec-key">ACADEMIC FOUNDATION:</span>
+                <span class="spec-val">Saintgits College of Engineering</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">DEGREE PROGRAM:</span>
+                <span class="spec-val">B.Tech Robotics &amp; Automation ('22–'26)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">CURRENT SPECIALIZATION:</span>
+                <span class="spec-val lime">SMEC Automation Professional Training</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">CORE CONTROLLERS:</span>
+                <span class="spec-val">Allen-Bradley PLCs &bull; ESP32 &bull; Arduino</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 02: ABOUT
+           =================================================================== -->
+      <section id="about" class="section-container">
+        <div class="section-header">
+          <span class="section-label">// 02 &bull; ABOUT &amp; SYSTEMS PHILOSOPHY</span>
+          <h2 class="section-title">Engineering Student Transitioning into Professional Industrial Automation</h2>
+          <p class="section-subtitle">Bridging microcontroller firmware, sensors, motion actuators, and deterministic industrial PLC control systems.</p>
+        </div>
+
+        <div class="about-bento-grid">
+          
+          <!-- Bento Box 1: Core Profile -->
+          <div class="tech-card about-card-hero">
+            <div>
+              <div class="card-tech-header">
+                <span class="card-sys-id">PROFILE // SYS.INTEL</span>
+                <span class="card-status-dot"></span>
+              </div>
+              <h3 class="card-title">Multidisciplinary Systems Integration</h3>
+              <div class="card-prose">
+                <p>
+                  I am a Robotics &amp; Automation Engineering undergraduate at <strong>Saintgits College of Engineering (2022–2026)</strong>, currently undergoing advanced <strong>Professional Industrial Automation Engineer Training at SMEC Automation</strong>.
+                </p>
+                <p>
+                  My engineering journey focuses on the end-to-end integration of automated physical systems. Rather than viewing software, electronics, and mechanical assemblies in isolation, I specialize in synthesizing embedded controllers, sensors, motors, PLCs, and control systems into coherent, dependable automated machines.
+                </p>
+                <p>
+                  From building computer-vision-guided fire suppression turrets to collegiate all-terrain BAJA vehicle design, I develop physical hardware that operates accurately in challenging real-world environments.
+                </p>
+              </div>
+            </div>
+
+            <div class="discipline-badges">
+              <span class="tech-tag lime">Industrial Automation</span>
+              <span class="tech-tag lime">Motion Control</span>
+              <span class="tech-tag lime">Embedded Firmware</span>
+              <span class="tech-tag lime">PLC Ladder Logic</span>
+              <span class="tech-tag lime">SCADA Architecture</span>
+              <span class="tech-tag lime">Sensor Fusion</span>
+            </div>
+          </div>
+
+          <!-- Bento Box 2: Current Endeavor @ SMEC Automation -->
+          <div class="tech-card about-card-training">
+            <div class="card-tech-header">
+              <span class="card-sys-id">STATUS // ACTIVE_TRAINING</span>
+              <span class="pulse-dot"></span>
+            </div>
+            <h3 class="card-title">Professional Training at SMEC Automation</h3>
+            <p class="card-prose" style="font-size: 0.88rem;">
+              Currently immersed in rigorous industrial automation engineering training at SMEC Automation, developing hands-on competence in industrial-grade automation platforms.
+            </p>
+
+            <div class="training-highlight-box">
+              <div class="training-org">SMEC Automation</div>
+              <div class="training-program">Professional Industrial Automation Engineer Training</div>
+              <ul class="training-points">
+                <li>Allen-Bradley PLC programming &amp; addressing</li>
+                <li>Ladder logic development &amp; LogixPro simulation</li>
+                <li>Electrical control panel wiring &amp; industrial relays</li>
+                <li>SCADA supervisory architecture &amp; tags</li>
+                <li>Industrial sensors, transducers &amp; motor drives</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bento Box 3: Technical Focus Areas -->
+          <div class="tech-card about-card-disciplines">
+            <div class="card-tech-header">
+              <span class="card-sys-id">DOMAINS // ENGINEERING_FOCUS</span>
+              <span class="card-status-dot"></span>
+            </div>
+            <h3 class="card-title">Professional Interests</h3>
+            <div class="card-prose">
+              <p>Dedicated to engineering disciplines that power the next wave of industrial intelligence and manufacturing excellence:</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem;">
+              <div style="padding: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-lime); margin-bottom: 2px;">01. AUTOMATION</div>
+                <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);">Industrial Automation, PLC &amp; SCADA</div>
+              </div>
+              <div style="padding: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-lime); margin-bottom: 2px;">02. MOTION</div>
+                <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);">Robotics &amp; Precision Motion Control</div>
+              </div>
+              <div style="padding: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-lime); margin-bottom: 2px;">03. HARDWARE</div>
+                <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);">Embedded Systems &amp; Sensor Manifolds</div>
+              </div>
+              <div style="padding: 0.75rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-lime); margin-bottom: 2px;">04. MOBILITY</div>
+                <div style="font-size: 0.82rem; font-weight: 600; color: var(--text-primary);">Automotive, Aerospace &amp; Sustainable Systems</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento Box 4: Engineering Principles -->
+          <div class="tech-card about-card-philosophy">
+            <div class="card-tech-header">
+              <span class="card-sys-id">DOCTRINE // CORE_TENETS</span>
+              <span class="card-status-dot"></span>
+            </div>
+            <h3 class="card-title">Design Philosophy</h3>
+            <div class="card-prose">
+              <p>
+                <strong>Deterministic Reliability:</strong> In physical automation, software glitches translate to mechanical collisions or safety hazards. I prioritize fail-safe wiring, hardware debouncing, watchdog timers, and robust control loops.
+              </p>
+              <p>
+                <strong>Sustainable Impact:</strong> Technology must improve efficiency and reduce environmental footprints, demonstrated in my biochar greywater filtration and autonomous oil skimmer projects.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 03: PROJECT SHOWCASE
+           =================================================================== -->
+      <section id="projects" class="section-container">
+        <div class="section-header">
+          <span class="section-label">// 03 &bull; PROJECT SHOWCASE</span>
+          <h2 class="section-title">Robotics &amp; Industrial Automation Systems</h2>
+          <p class="section-subtitle">Real-world prototypes, embedded controllers, and electromechanical engineering designs. Click "Inspect Architecture" for schematics and hardware bill of materials.</p>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="projects-filter-bar">
+          <div class="filter-pills">
+            <button class="filter-pill active" data-filter="all">ALL SYSTEMS [5]</button>
+            <button class="filter-pill" data-filter="robotics">ROBOTICS &amp; MOTION</button>
+            <button class="filter-pill" data-filter="iot">IOT &amp; AUTOMATION</button>
+            <button class="filter-pill" data-filter="sustainable">SUSTAINABLE &amp; CONCEPT</button>
+          </div>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+            SPECIFICATIONS: VERIFIED
+          </span>
+        </div>
+
+        <!-- Projects Bento Grid -->
+        <div class="projects-bento-grid">
+
+          <!-- PROJECT A: Autonomous Fire Detection & Suppression Turret -->
+          <div class="project-card featured" data-category="robotics">
+            <div class="project-card-header">
+              <span class="project-code-badge">PROJECT A // DEF-01</span>
+              <span class="tech-tag">CEILING-MOUNTED</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Autonomous Fire Detection &amp; Suppression Turret</h3>
+              <p class="project-desc">
+                A ceiling-mounted automated system designed to detect fire and orient a suppression mechanism toward the detected location. Combines a Python YOLOv5 vision pipeline with dual-axis electromechanical positioning for targeted fire containment.
+              </p>
+
+              <!-- Schematic Visual Representation -->
+              <div class="project-schematic-preview">
+                <svg class="schematic-diagram-svg" viewBox="0 0 500 90">
+                  <rect x="10" y="25" width="85" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="52" y="49" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="9" text-anchor="middle">YOLOv5 CAM</text>
+                  <line x1="95" y1="45" x2="135" y2="45" stroke="#B7F36B" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <rect x="135" y="25" width="85" height="40" rx="4" fill="#141D17" stroke="#B7F36B"/>
+                  <text x="177" y="49" fill="#B7F36B" font-family="'DM Mono', monospace" font-size="9" text-anchor="middle">ESP32 DevKit</text>
+                  <line x1="220" y1="45" x2="260" y2="45" stroke="#B7F36B" stroke-width="1.5"/>
+                  <rect x="260" y="25" width="90" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="305" y="45" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8.5" text-anchor="middle">TB6600 + NEMA23</text>
+                  <text x="305" y="56" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">Azimuth 360°</text>
+                  <line x1="350" y1="45" x2="390" y2="45" stroke="#B7F36B" stroke-width="1.5"/>
+                  <rect x="390" y="25" width="100" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="440" y="45" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8.5" text-anchor="middle">MG996R + PUMP</text>
+                  <text x="440" y="56" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">Elevation &amp; Spray</text>
+                </svg>
+              </div>
+
+              <div class="project-tech-tags">
+                <span class="tech-tag">ESP32 DevKit V1</span>
+                <span class="tech-tag">YOLOv5</span>
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">NEMA 23 Stepper</span>
+                <span class="tech-tag">TB6600 Driver</span>
+                <span class="tech-tag">MG996R Servos</span>
+                <span class="tech-tag">High-Pressure Pump</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">SUBSYSTEM: DUAL-AXIS MOTION</span>
+              <button class="project-inspect-btn" data-inspect-project="turret">
+                <span>Inspect System Architecture</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PROJECT B: Wireless Oil Skimmer Robot -->
+          <div class="project-card standard" data-category="iot">
+            <div class="project-card-header">
+              <span class="project-code-badge">PROJECT B // ENV-02</span>
+              <span class="tech-tag">AQUATIC ROBOTICS</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Wireless Oil Skimmer Robot</h3>
+              <p class="project-desc">
+                A remotely monitored and controlled robotic system for oil collection from water surfaces. Incorporates dual differential thrusters, ultrasonic obstacle avoidance, and IoT telemetry uplink.
+              </p>
+
+              <!-- Schematic preview -->
+              <div class="project-schematic-preview">
+                <svg class="schematic-diagram-svg" viewBox="0 0 350 90">
+                  <rect x="10" y="25" width="75" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="47" y="49" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8" text-anchor="middle">Blynk IoT</text>
+                  <line x1="85" y1="45" x2="120" y2="45" stroke="#B7F36B" stroke-width="1.5"/>
+                  <rect x="120" y="25" width="75" height="40" rx="4" fill="#141D17" stroke="#B7F36B"/>
+                  <text x="157" y="49" fill="#B7F36B" font-family="'DM Mono', monospace" font-size="8" text-anchor="middle">ESP32 MCU</text>
+                  <line x1="195" y1="45" x2="230" y2="45" stroke="#B7F36B" stroke-width="1.5"/>
+                  <rect x="230" y="25" width="110" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="285" y="44" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8" text-anchor="middle">L298N + JSN-SR04T</text>
+                  <text x="285" y="55" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">H-Bridge &amp; Sonar</text>
+                </svg>
+              </div>
+
+              <div class="project-tech-tags">
+                <span class="tech-tag">ESP32</span>
+                <span class="tech-tag">Blynk IoT</span>
+                <span class="tech-tag">L298N Motor Drivers</span>
+                <span class="tech-tag">JSN-SR04T Ultrasonic</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">SUBSYSTEM: WATER SURFACE DRUM</span>
+              <button class="project-inspect-btn" data-inspect-project="skimmer">
+                <span>Inspect System Architecture</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PROJECT C: Biochar Integrated Greywater Filtration System -->
+          <div class="project-card standard" data-category="sustainable">
+            <div class="project-card-header">
+              <span class="project-code-badge">PROJECT C // ECO-03</span>
+              <span class="project-award-badge">&#9733; Best Civil Project @ SRISHTI</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Biochar Integrated Greywater Filtration System</h3>
+              <p class="project-desc">
+                An IoT-assisted greywater filtration and monitoring system integrating biochar adsorption columns and multi-parameter sensor-based water management. Recognized with the Best Civil Engineering Project award at SRISHTI.
+              </p>
+
+              <!-- Schematic preview -->
+              <div class="project-schematic-preview">
+                <svg class="schematic-diagram-svg" viewBox="0 0 350 90">
+                  <rect x="10" y="25" width="95" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="57" y="44" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8" text-anchor="middle">Biochar Column</text>
+                  <text x="57" y="55" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">Heavy Metal Filter</text>
+                  <line x1="105" y1="45" x2="140" y2="45" stroke="#B7F36B" stroke-width="1.5"/>
+                  <rect x="140" y="25" width="95" height="40" rx="4" fill="#141D17" stroke="#B7F36B"/>
+                  <text x="187" y="44" fill="#B7F36B" font-family="'DM Mono', monospace" font-size="8" text-anchor="middle">Sensor Manifold</text>
+                  <text x="187" y="55" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">pH, TDS, Turbidity</text>
+                  <line x1="235" y1="45" x2="270" y2="45" stroke="#B7F36B" stroke-width="1.5"/>
+                  <rect x="270" y="25" width="70" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="305" y="49" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8" text-anchor="middle">ESP32 IoT</text>
+                </svg>
+              </div>
+
+              <div class="project-tech-tags">
+                <span class="tech-tag">ESP32</span>
+                <span class="tech-tag">pH Sensor</span>
+                <span class="tech-tag">TDS Sensor</span>
+                <span class="tech-tag">Turbidity Sensor</span>
+                <span class="tech-tag">Ultrasonic Sensors</span>
+                <span class="tech-tag">Biochar Filtration</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: #F7DC6F;">SRISHTI AWARD WINNER</span>
+              <button class="project-inspect-btn" data-inspect-project="greywater">
+                <span>Inspect System Architecture</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PROJECT D: AutoTerra (Concept Development) -->
+          <div class="project-card featured" data-category="sustainable">
+            <div class="project-card-header">
+              <span class="project-code-badge">PROJECT D // CON-04</span>
+              <span class="project-concept-badge">CONCEPT DEVELOPMENT</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">AutoTerra — Sustainable Smart Infrastructure</h3>
+              <p class="project-desc">
+                Environmental automation and sustainable smart infrastructure concept development. Focuses on modular sensor networks, closed-loop water allocation, and energy optimization algorithms. <em>(Clearly identified as concept development, not a deployed physical installation).</em>
+              </p>
+
+              <!-- Schematic preview -->
+              <div class="project-schematic-preview">
+                <svg class="schematic-diagram-svg" viewBox="0 0 500 90">
+                  <rect x="10" y="25" width="105" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="62" y="44" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8.5" text-anchor="middle">Water Management</text>
+                  <text x="62" y="55" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">Smart Hydrology</text>
+                  <line x1="115" y1="45" x2="155" y2="45" stroke="#5DADE2" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <rect x="155" y="25" width="105" height="40" rx="4" fill="#141D17" stroke="#5DADE2"/>
+                  <text x="207" y="44" fill="#5DADE2" font-family="'DM Mono', monospace" font-size="8.5" text-anchor="middle">Energy Balancer</text>
+                  <text x="207" y="55" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">Microgrid Allocation</text>
+                  <line x1="260" y1="45" x2="300" y2="45" stroke="#5DADE2" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <rect x="300" y="25" width="105" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="352" y="44" fill="#F2F5EF" font-family="'DM Mono', monospace" font-size="8.5" text-anchor="middle">Infrastructure Auto</text>
+                  <text x="352" y="55" fill="#929D93" font-family="'DM Mono', monospace" font-size="7" text-anchor="middle">Decentralized Valves</text>
+                  <line x1="405" y1="45" x2="445" y2="45" stroke="#5DADE2" stroke-width="1.5" stroke-dasharray="2 2"/>
+                  <rect x="445" y="25" width="45" height="40" rx="4" fill="#141D17" stroke="#29352C"/>
+                  <text x="467" y="49" fill="#5DADE2" font-family="'DM Mono', monospace" font-size="8" text-anchor="middle">CIVIC</text>
+                </svg>
+              </div>
+
+              <div class="project-tech-tags">
+                <span class="tech-tag">Smart Water Management</span>
+                <span class="tech-tag">Energy Management</span>
+                <span class="tech-tag">Infrastructure Automation</span>
+                <span class="tech-tag">Sustainable Urban Systems</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-cyan);">CONCEPT ARCHITECTURE STUDY</span>
+              <button class="project-inspect-btn" data-inspect-project="autoterra">
+                <span>Inspect System Architecture</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SPECIAL PROJECT: BAJA Vehicle Design Involvement -->
+          <div class="project-card compact" data-category="robotics">
+            <div class="project-card-header">
+              <span class="project-code-badge">SPECIAL // MECH-05</span>
+              <span class="tech-tag">ALL-TERRAIN PROTOTYPE</span>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-title">Collegiate BAJA Vehicle Design Involvement</h3>
+              <p class="project-desc">
+                Engineering design and integration involvement in collegiate all-terrain BAJA competition vehicle development. Contributed to frame packaging, suspension geometry analysis, driver ergonomics, and telemetry sensor mounting.
+              </p>
+              <div class="project-tech-tags" style="margin-top: auto;">
+                <span class="tech-tag">SolidWorks CAD</span>
+                <span class="tech-tag">Vehicle Dynamics</span>
+                <span class="tech-tag">Chassis Packaging</span>
+                <span class="tech-tag">Telemetry Instrumentation</span>
+              </div>
+            </div>
+            <div class="project-card-footer">
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">VEHICLE ENGINEERING</span>
+              <button class="project-inspect-btn" data-inspect-project="baja">
+                <span>Inspect System Architecture</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 04: PROFESSIONAL JOURNEY
+           =================================================================== -->
+      <section id="journey" class="section-container">
+        <div class="section-header">
+          <span class="section-label">// 04 &bull; PROFESSIONAL JOURNEY</span>
+          <h2 class="section-title">Milestones &amp; Practical Training Timeline</h2>
+          <p class="section-subtitle">A chronological record of academic rigor, intensive industrial automation training, and hardware engineering projects.</p>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-rail"></div>
+
+          <!-- Timeline Item 1: SMEC Automation -->
+          <div class="timeline-item active">
+            <div class="timeline-node">
+              <span class="timeline-node-inner"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-date-tag">
+                <span class="pulse-dot"></span>
+                <span>PRESENT // PROFESSIONAL INDUSTRIAL AUTOMATION TRAINING</span>
+              </div>
+              <h3 class="timeline-role-title">Professional Industrial Automation Engineer Training</h3>
+              <div class="timeline-institution">SMEC Automation</div>
+              <p class="timeline-description">
+                Undertaking intensive professional training in industrial automation systems. Working directly with Allen-Bradley PLCs, LogixPro ladder logic simulation, industrial electrical control panel design and wiring, relay logic, and supervisory SCADA interface architecture.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2: Academic B.Tech -->
+          <div class="timeline-item active">
+            <div class="timeline-node">
+              <span class="timeline-node-inner"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-date-tag">
+                <span>2022 &ndash; 2026 // UNDERGRADUATE DEGREE</span>
+              </div>
+              <h3 class="timeline-role-title">B.Tech in Robotics and Automation Engineering</h3>
+              <div class="timeline-institution">Saintgits College of Engineering &bull; Kottayam, Kerala</div>
+              <p class="timeline-description">
+                Rigorous four-year engineering curriculum encompassing industrial robotics, kinematics, dynamics, mechatronics, embedded microcontroller architectures, sensor interfacing, and closed-loop control theory.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3: Engineering Projects & Research -->
+          <div class="timeline-item">
+            <div class="timeline-node">
+              <span class="timeline-node-inner"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-date-tag">
+                <span>PROJECT DEVELOPMENT &bull; PROTOTYPING</span>
+              </div>
+              <h3 class="timeline-role-title">Embedded Systems &amp; Physical Automation Endeavors</h3>
+              <div class="timeline-institution">Engineering Laboratory &amp; Field Prototyping</div>
+              <p class="timeline-description">
+                Designed and built functional physical systems including the Autonomous Fire Detection &amp; Suppression Turret (ESP32 + YOLOv5), the Wireless Oil Skimmer Robot, and the Biochar Greywater Filtration System (awarded Best Civil Project at SRISHTI).
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 4: BAJA Vehicle Design -->
+          <div class="timeline-item">
+            <div class="timeline-node">
+              <span class="timeline-node-inner"></span>
+            </div>
+            <div class="timeline-card">
+              <div class="timeline-date-tag">
+                <span>COLLEGIATE MOTORSPORT</span>
+              </div>
+              <h3 class="timeline-role-title">BAJA All-Terrain Vehicle Design Involvement</h3>
+              <div class="timeline-institution">Collegiate BAJA Engineering Team</div>
+              <p class="timeline-description">
+                Collaborative mechanical engineering and vehicle dynamics packaging for an all-terrain competition buggy. Modeled components in SolidWorks, assisted in chassis space claim validation, and integrated sensor mounting provisions.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 05: TECHNICAL SKILLS
+           =================================================================== -->
+      <section id="skills" class="section-container">
+        <div class="section-header">
+          <span class="section-label">// 05 &bull; TECHNICAL SKILLS MATRIX</span>
+          <h2 class="section-title">Verified Hardware, Software &amp; Industrial Capabilities</h2>
+          <p class="section-subtitle">Categorized without fabricated percentage bars. Real competencies built through academic coursework, laboratory experimentation, and professional training.</p>
+        </div>
+
+        <!-- Skills Live Filter -->
+        <div style="margin-bottom: 1.5rem; max-width: 420px;">
+          <input type="text" id="skillsSearchInput" class="form-input" placeholder="Search technical skill (e.g. PLC, ESP32, Python)..." style="width: 100%;">
+        </div>
+
+        <div class="skills-category-grid">
+
+          <!-- Category 1: Industrial Automation -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Industrial Automation</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-lime);">SMEC SPECIALIZATION</span>
+              </div>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>PLC Programming</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Allen-Bradley PLC</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Ladder Logic</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>LogixPro</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Electrical Control Panel Wiring</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>SCADA &mdash; Basic</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Embedded Systems -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="15" x2="23" y2="15"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="15" x2="4" y2="15"/></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Embedded Systems</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-secondary);">FIRMWARE &amp; SENSORS</span>
+              </div>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>ESP32</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Arduino</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>GPIO Configuration</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>PWM Control</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>UART Protocols</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Sensor Integration</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Robotics and Motion Control -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Robotics &amp; Motion Control</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-secondary);">ACTUATION &amp; DRIVES</span>
+              </div>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Servo Motors</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Stepper Motors</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>DC Motors</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Motor Drivers (TB6600, L298N)</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Motion Control</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Programming -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Programming</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-secondary);">LOGIC &amp; SCRIPTING</span>
+              </div>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Python</span>
+            </div>
+          </div>
+
+          <!-- Category 5: Design and Engineering Tools -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Design &amp; Engineering Tools</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-secondary);">CAD &amp; SCHEMATICS</span>
+              </div>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>SolidWorks</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>AutoCAD &mdash; Basic</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>FreeCAD</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>KiCad</span>
+            </div>
+          </div>
+
+          <!-- Category 6: Other Technologies -->
+          <div class="skill-category-card">
+            <div class="skill-cat-header">
+              <div class="skill-cat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+              </div>
+              <div>
+                <h3 class="skill-cat-title">Additional Frameworks</h3>
+                <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-secondary);">COMMUNICATION &amp; ROS</span>
+              </div>
+            </div>
+            <div class="skill-items-list">
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>ROS &mdash; Basic</span>
+              <span class="skill-pill"><span class="skill-pill-bullet"></span>Blynk IoT</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 06: ENGINEERING TERMINAL
+           =================================================================== -->
+      <section id="terminal" class="section-container">
+        <div class="section-header">
+          <span class="section-label">// 06 &bull; ENGINEERING TERMINAL</span>
+          <h2 class="section-title">Interactive Command-Line Interface</h2>
+          <p class="section-subtitle">Direct terminal access to query engineering data, telemetry, and portfolio details. Supports history, auto-completion, and command routing.</p>
+        </div>
+
+        <div class="terminal-window" id="terminalWindow">
+          <div class="terminal-titlebar">
+            <div class="terminal-window-controls">
+              <span class="t-btn close"></span>
+              <span class="t-btn min"></span>
+              <span class="t-btn max"></span>
+            </div>
+            <div class="terminal-session-info">
+              <span>jv-os@terminal: ~ (tty1)</span>
+              <span class="terminal-badge">INTERACTIVE SHELL</span>
+            </div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono);" id="termSoundToggle" title="Click to toggle mechanical audio">
+              AUDIO: OFF
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="terminal-welcome-banner">
+              <div class="term-ascii-logo">
+   ______   __    __       ______     ______  
+  /     /\ / /\  / /\     /     /\   /     /\ 
+ /_____/ // / / / / /    /_____/ /  /_____/ / 
+ \____ \/ \ \ \/ / /     \____ \/   \____ \/  
+  / / /    \ \  / /       / / /      / / /    
+ /_/ /      \_\/ /       /_/ /      /_/ /     
+ \_\/        \_\/        \_\/       \_\/      
+  JOSEPH VARGHESE — ENGINEERING OS v2.6.4
+              </div>
+              <div>Welcome to the interactive portfolio terminal interface.</div>
+              <div style="color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">
+                Type <span class="term-output-highlight">'help'</span> to inspect supported commands, or click the quick chips below.
+              </div>
+            </div>
+
+            <!-- Command Output Stream -->
+            <div class="terminal-history" id="termOutput"></div>
+
+            <!-- Active Prompt Row -->
+            <div class="term-input-row">
+              <span class="term-prompt">jv-os@guest:~$</span>
+              <input type="text" id="termInput" class="term-input-field" autocomplete="off" spellcheck="false" aria-label="Terminal Command Input">
+            </div>
+          </div>
+
+          <!-- Shortcuts Toolbar -->
+          <div class="terminal-shortcuts">
+            <div class="shortcut-chips">
+              <span>QUICK COMMANDS:</span>
+              <button class="term-pill-btn" data-cmd="help">help</button>
+              <button class="term-pill-btn" data-cmd="whoami">whoami</button>
+              <button class="term-pill-btn" data-cmd="projects">projects</button>
+              <button class="term-pill-btn" data-cmd="skills">skills</button>
+              <button class="term-pill-btn" data-cmd="experience">experience</button>
+              <button class="term-pill-btn" data-cmd="education">education</button>
+              <button class="term-pill-btn" data-cmd="contact">contact</button>
+              <button class="term-pill-btn" data-cmd="clear">clear</button>
+            </div>
+            <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">
+              Use [Tab] to auto-complete &bull; [&uarr;/&darr;] for history
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SECTION 07: CONTACT
+           =================================================================== -->
+      <section id="contact" class="section-container">
+        <div class="section-header">
+          <span class="section-label">// 07 &bull; COMMUNICATIONS</span>
+          <h2 class="section-title">Initiate Contact &amp; Engineering Inquiries</h2>
+          <p class="section-subtitle">Reach out for industrial automation projects, robotics collaboration, or technical discussions.</p>
+        </div>
+
+        <div class="contact-bento-grid">
+          
+          <!-- Direct Channels Bento -->
+          <div class="contact-card-info">
+            <div>
+              <div class="contact-meta-header">
+                <span class="contact-status-ribbon">
+                  <span class="pulse-dot"></span>
+                  TRANSMISSION CHANNELS OPEN
+                </span>
+                <h3 style="font-size: 1.4rem; font-weight: 700; color: var(--text-primary); margin-top: 0.5rem;">Joseph Varghese</h3>
+                <div style="font-size: 0.85rem; color: var(--accent-lime); font-family: var(--font-mono);">Robotics &amp; Automation Engineer</div>
+              </div>
+
+              <div class="contact-direct-channels">
+                <!-- GitHub -->
+                <div class="channel-item">
+                  <div class="channel-icon-wrap">
+                    <div class="channel-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                    </div>
+                    <div class="channel-text">
+                      <span class="channel-label">GITHUB REPOSITORY</span>
+                      <span class="channel-value">Josf589</span>
+                    </div>
+                  </div>
+                  <a href="https://github.com/Josf589" target="_blank" rel="noopener noreferrer" class="channel-action-btn">
+                    VISIT &rarr;
+                  </a>
+                </div>
+
+                <!-- Email -->
+                <div class="channel-item">
+                  <div class="channel-icon-wrap">
+                    <div class="channel-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <div class="channel-text">
+                      <span class="channel-label">PRIMARY EMAIL</span>
+                      <span class="channel-value" style="font-size: 0.8rem; font-family: var(--font-mono);">josephvarghese1621@gmail.com</span>
+                    </div>
+                  </div>
+                  <button class="channel-action-btn" id="copyEmailBtn">COPY</button>
+                </div>
+
+                <!-- LinkedIn Placeholder -->
+                <div class="channel-item">
+                  <div class="channel-icon-wrap">
+                    <div class="channel-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </div>
+                    <div class="channel-text">
+                      <span class="channel-label">LINKEDIN</span>
+                      <span class="channel-value">Connection Pending</span>
+                    </div>
+                  </div>
+                  <span style="font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted);">PLACEHOLDER</span>
+                </div>
+
+                <!-- Resume Placeholder -->
+                <div class="channel-item">
+                  <div class="channel-icon-wrap">
+                    <div class="channel-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div class="channel-text">
+                      <span class="channel-label">CURRICULUM VITAE</span>
+                      <span class="channel-value">Engineering Dossier (PDF)</span>
+                    </div>
+                  </div>
+                  <button class="channel-action-btn" data-trigger-resume>VIEW</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 1rem;">
+              LOCATION: Saintgits College of Engineering / SMEC Automation &bull; Kerala, India
+            </div>
+          </div>
+
+          <!-- Interactive Message Form -->
+          <div class="contact-card-form">
+            <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Transmit Engineering Message</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              Send a direct query or project brief. Data packet is validated locally with client-side encryption.
+            </p>
+
+            <form id="engineeringContactForm" class="engineering-form">
+              <div class="form-group-row">
+                <div class="form-field">
+                  <label class="form-label" for="contactName">
+                    <span>NAME // CALLSIGN</span>
+                    <span class="form-label-tag">REQ</span>
+                  </label>
+                  <input type="text" id="contactName" class="form-input" placeholder="e.g. Dr. Alex Mercer" required>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="contactEmail">
+                    <span>RETURN TELEMETRY // EMAIL</span>
+                    <span class="form-label-tag">REQ</span>
+                  </label>
+                  <input type="email" id="contactEmail" class="form-input" placeholder="name@organization.com" required>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contactSubject">
+                  <span>DISCIPLINE // SUBJECT</span>
+                </label>
+                <input type="text" id="contactSubject" class="form-input" placeholder="e.g. Industrial Automation / Turret Architecture Inquiry">
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="contactMessage">
+                  <span>MESSAGE PACKET</span>
+                  <span class="form-label-tag">PAYLOAD</span>
+                </label>
+                <textarea id="contactMessage" class="form-textarea" placeholder="Detail your project requirements, technical questions, or collaboration proposal..." required></textarea>
+              </div>
+
+              <div id="formStatusMsg" class="form-status-msg"></div>
+
+              <button type="submit" class="btn btn-primary" style="align-self: flex-start;">
+                <span>TRANSMIT PACKET</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer-bar">
+          <div class="footer-creds">
+            DESIGNED &amp; ENGINEERED BY <span>JOSEPH VARGHESE</span> &bull; ROBOTICS &amp; AUTOMATION
+          </div>
+          <div>
+            STACK: THREE.JS &bull; ES MODULES &bull; ENGINEERING OS DESIGN SYSTEM
+          </div>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       PROJECT SYSTEM ARCHITECTURE MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="projectModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog" id="projectModalDialog">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="modal-sys-id" id="modalSysId">PROJECT SPECIFICATION // ARCHITECTURE</span>
+          <h2 class="modal-title" id="modalTitle">Project Title</h2>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamic Content Injected via project-modal.js -->
+      </div>
+      <div class="modal-footer">
+        <span class="modal-esc-hint">PRESS [ESC] OR CLICK OUTSIDE TO CLOSE</span>
+        <button class="btn btn-sm btn-secondary" onclick="document.getElementById('modalCloseBtn').click()">CLOSE VIEWER</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       RESUME DOSSIER MODAL (CLEAR PLACEHOLDER)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="resumeModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <div class="modal-header-meta">
+          <span class="modal-sys-id">DOCUMENT STATUS // VERIFICATION</span>
+          <h2 class="modal-title" id="resumeModalTitle">Curriculum Vitae Placeholder</h2>
+        </div>
+        <button class="modal-close-btn" id="resumeModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 0.85rem; padding: 1rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-bottom: 1rem;">
+          <div style="width: 38px; height: 38px; border-radius: var(--radius-sm); background: var(--accent-lime-dim); border: 1px solid var(--accent-lime); display: grid; place-items: center; color: var(--accent-lime); flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <div style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary);">Joseph_Varghese_CV.pdf</div>
+            <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-lime);">STATUS: PROFESSIONAL TRAINING UPDATE IN PROGRESS</div>
+          </div>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+          Joseph Varghese is currently completing his <strong>Professional Industrial Automation Engineer Training at SMEC Automation</strong>. The formal PDF dossier is being updated with the latest certifications in Allen-Bradley PLCs, LogixPro ladder logic, and SCADA architectures.
+        </p>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+          For immediate academic or training verification, please contact Joseph directly via <a href="mailto:josephvarghese1621@gmail.com" style="color: var(--accent-lime); text-decoration: underline;">josephvarghese1621@gmail.com</a> or inspect the interactive <a href="#terminal" onclick="document.getElementById('resumeModalClose').click()" style="color: var(--accent-lime); text-decoration: underline;">Engineering Terminal</a>.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-esc-hint">PRESS [ESC] TO CLOSE</span>
+        <button class="btn btn-sm btn-primary" onclick="document.getElementById('resumeModalClose').click()">ACKNOWLEDGE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ENTRY SCRIPT -->
+  <script type="module" src="./scripts/main.js"></script>
+
 </body>
 </html>
-
